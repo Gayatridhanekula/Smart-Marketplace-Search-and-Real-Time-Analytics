@@ -1,0 +1,24 @@
+
+product_id,title,description,category,price,stock,version
+P001,HP Laptop,Lightweight laptop for programming,Electronics,55000,10,1
+P002,Dell Laptop,Professional laptop for students,Electronics,48000,15,1
+P003,Lenovo Laptop,High performance laptop for coding,Electronics,59000,8,1
+P004,Apple Laptop,Premium laptop for development,Electronics,95000,5,1
+P005,Wireless Mouse,Optical wireless computer mouse,Accessories,800,30,1
+P006,Mechanical Keyboard,RGB mechanical gaming keyboard,Accessories,2500,20,1
+P007,USB Hub,Multiport USB connectivity hub,Accessories,1200,18,1
+P008,Headphones,Wireless noise cancelling headphones,Electronics,3500,12,1
+P009,Smartphone,Android smartphone with good camera,Electronics,22000,14,1
+P010,Tablet,Portable tablet for learning,Electronics,18000,9,1
+P011,Monitor,Full HD computer monitor,Electronics,12000,11,1
+P012,Webcam,HD webcam for online meetings,Accessories,1800,25,1
+P013,SSD,External solid state drive storage,Storage,4500,16,1
+P014,Hard Disk,External hard disk drive,Storage,3800,13,1
+P015,Printer,Wireless multifunction printer,Electronics,8500,7,1
+P016,Router,High speed WiFi router,Networking,2800,19,1
+P017,Speaker,Bluetooth portable speaker,Electronics,1600,22,1
+P018,Power Bank,Portable mobile charging power bank,Accessories,1400,17,1
+P019,Graphics Card,High performance graphics card,Electronics,35000,4,1
+P020,Laptop Stand,Adjustable ergonomic laptop stand,Accessories,900,21,1
+
+

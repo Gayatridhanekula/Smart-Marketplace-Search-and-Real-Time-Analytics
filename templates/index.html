@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Marketplace</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Smart Marketplace</h1>
+    <p>Product Search and Real-Time Analytics System</p>
+</header>
+
+<main>
+
+    <section class="search-section">
+        <h2>Search Products</h2>
+
+        <form method="POST" action="/">
+            <input
+                type="text"
+                name="keyword"
+                placeholder="Search laptops, electronics, accessories..."
+                value="{{ keyword }}"
+                required
+            >
+            <button type="submit">Search</button>
+        </form>
+    </section>
+
+    <section class="analytics">
+        <div class="stat-card">
+            <h3>{{ total }}</h3>
+            <p>Total Products</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ comparisons }}</h3>
+            <p>Search Comparisons</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ "%.4f"|format(execution_time) }} ms</h3>
+            <p>Execution Time</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ products|length }}</h3>
+            <p>Matching Products</p>
+        </div>
+    </section>
+
+    <section class="product-section">
+
+        <h2>
+            {% if keyword %}
+                Search Results for "{{ keyword }}"
+            {% else %}
+                Available Products
+            {% endif %}
+        </h2>
+
+        <div class="product-grid">
+
+            {% for product in products %}
+
+            <div class="product-card">
+
+                <h3>{{ product.title }}</h3>
+
+                <p><strong>ID:</strong> {{ product.product_id }}</p>
+
+                <p>{{ product.description }}</p>
+
+                <p><strong>Category:</strong> {{ product.category }}</p>
+
+                <p class="price">
+                    Rs. {{ "%.2f"|format(product.price) }}
+                </p>
+
+                <p><strong>Stock:</strong> {{ product.stock }}</p>
+
+            </div>
+
+            {% else %}
+
+            <p class="no-results">No matching products found.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>Smart Marketplace Search and Real-Time Analytics System</p>
+    <p>Developed using Python, Flask, HTML and CSS</p>
+</footer>
+
+</body>
+</html>
