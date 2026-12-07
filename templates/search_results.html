@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results for "{{ query }}"</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background: #f5f7fa; color: #333; }
+        header { background: #1e293b; color: white; padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; }
+        header a { color: #93c5fd; text-decoration: none; font-weight: bold; }
+        .container { max-width: 1100px; margin: 25px auto; padding: 0 20px; }
+        .panel { background: white; padding: 22px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 25px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { padding: 12px 15px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+        th { background: #f8fafc; color: #475569; }
+        code { background: #eff6ff; color: #1d4ed8; padding: 3px 6px; border-radius: 4px; font-weight: bold; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; margin-top: 15px; }
+        .card { border: 1px solid #e2e8f0; padding: 15px; border-radius: 8px; background: #fafafa; }
+        .badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 4px; font-size: 12px; }
+        .price { font-weight: bold; color: #059669; margin-top: 8px; font-size: 16px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>🔍 Results for "{{ query }}"</h2>
+    <a href="/">← Back to Catalog</a>
+</header>
+
+<div class="container">
+
+    <!-- 1. REAL-TIME DSA BENCHMARK TABLE -->
+    <div class="panel">
+        <h3>⚡ Real-Time DSA Search Benchmark (Catalog Size: {{ total_products }} items)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Algorithm / Data Structure</th>
+                    <th>Time Complexity</th>
+                    <th>Comparisons Made</th>
+                    <th>Execution Time</th>
+                    <th>Matches Found</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in benchmarks %}
+                <tr>
+                    <td><strong>{{ item.algorithm }}</strong></td>
+                    <td><code>{{ item.complexity }}</code></td>
+                    <td>{{ item.comparisons }}</td>
+                    <td>{{ item.time_ms }} ms</td>
+                    <td>{{ item.results | length }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 2. MATCHING PRODUCTS -->
+    <div class="panel">
+        <h3>🛍️ Matching Products ({{ products | length }})</h3>
+        {% if products %}
+        <div class="grid">
+            {% for product in products %}
+            <div class="card">
+                <span class="badge">{{ product.category }}</span>
+                <h4>{{ product.name }}</h4>
+                <div class="price">₹{{ product.price }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p>No products matched "{{ query }}". Try another keyword!</p>
+        {% endif %}
+    </div>
+
+    <!-- 3. GRAPH BFS RECOMMENDATIONS -->
+    {% if recommendations %}
+    <div class="panel">
+        <h3>🔗 Related Products (Weighted Graph + BFS Traversal)</h3>
+        <div class="grid">
+            {% for item in recommendations %}
+            <div class="card">
+                <span class="badge">{{ item.category }}</span>
+                <h4>{{ item.name }}</h4>
+                <div class="price">₹{{ item.price }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
